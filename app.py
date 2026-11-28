@@ -1,18 +1,40 @@
-from flask import Flask, jsonify
+from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-SENSOR_DATA = [
-    {"id": 1, "kelembapan": 65.2},
-    {"id": 2, "kelembapan": 70.8},
-    {"id": 3, "kelembapan": 58.4},
-    {"id": 4, "kelembapan": 72.1},
-    {"id": 5, "kelembapan": 61.0},
+users = [
+    {"id": 1, "nama": "Andi"},
+    {"id": 2, "nama": "Budi"},
+    {"id": 3, "nama": "Citra"}
 ]
 
-@app.route("/sensor", methods=["GET"])
-def get_sensor():
-    return jsonify(SENSOR_DATA)
+
+# GET - Mengambil seluruh data
+@app.get("/users")
+def get_users():
+    return jsonify(users)
+
+
+# POST - Menambahkan data
+@app.post("/users")
+def add_user():
+    data = request.get_json()
+
+    users.append(data)
+
+    return jsonify(data), 201
+
+
+# DELETE - Menghapus data
+@app.delete("/users/<int:id>")
+def delete_user(id):
+    for user in users:
+        if user["id"] == id:
+            users.remove(user)
+            return jsonify({"message": "User berhasil dihapus"})
+
+    return jsonify({"message": "User tidak ditemukan"}), 404
+
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0",debug=True)
