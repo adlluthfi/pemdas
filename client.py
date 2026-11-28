@@ -1,16 +1,16 @@
 import requests
 
-url = "http://127.0.0.1:5000/users"
+url = "http://127.0.0.1:5000/sensor"
 
-id_user = int(input("Masukkan ID: "))
-nama = input("Masukkan nama: ")
+id_kelembapan = int(input("Masukkan ID: "))
+nilai = float(input("Masukkan kelembapan: "))
 
-data = {
-    "id": id_user,
-    "nama": nama
+payload = {
+    "id": id_kelembapan,
+    "data": nilai
 }
 
-response = requests.post(url, json=data)
+response = requests.post(url, json=payload)
 
 print("Status Code:", response.status_code)
 print("Response:", response.json())

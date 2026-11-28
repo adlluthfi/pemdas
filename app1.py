@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
@@ -13,6 +13,13 @@ SENSOR_DATA = [
 @app.route("/sensor", methods=["GET"])
 def get_sensor():
     return jsonify(SENSOR_DATA)
+
+@app.route("/sensor", methods=["POST"])
+def add_sensor():
+    body = request.get_json()
+    new_item = {"id": body["id"], "kelembapan": float(body["data"])}
+    SENSOR_DATA.append(new_item)
+    return jsonify(new_item), 201
 
 if __name__ == "__main__":
     app.run(debug=True)
